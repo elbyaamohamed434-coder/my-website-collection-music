@@ -1,0 +1,21 @@
+{
+  "name": "مجموعة اغاني Mohamed Elbyaa",
+  "short_name": "اغاني",
+  "start_url": ".",
+  "display": "standalone",
+  "background_color": "#f8fafc",
+  "theme_color": "#4f46e5",
+  "description": "موقع لتشغيل قائمة أغاني مع تسجيل دخول محلي وواجهة بحث.",
+  "icons": [
+    {
+      "src": "https://via.placeholder.com/192.png?text=🎵",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "https://via.placeholder.com/512.png?text=🎵",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

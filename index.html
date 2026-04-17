@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="موقع محمد حامد البياع: استمع لأغاني عربية وأجنبية مع واجهة تسجيل دخول بسيطة. موقع مستقل يمكن البحث عنه عالمياً.">
+    <meta name="keywords" content="اغاني, موسيقى, login, تسجيل دخول, اغاني عربية, اغاني اجنبية, Mohamed Elbyaa">
+    <meta name="robots" content="index, follow">
+    <meta name="author" content="Mohamed Elbyaa">
+    <link rel="canonical" href="https://example.com/">
+    <link rel="icon" href="https://via.placeholder.com/64.png?text=🎵" type="image/png">
+    <meta property="og:title" content="مجموعة اغاني Mohamed Elbyaa">
+    <meta property="og:description" content="استمع لأغاني عربية وأجنبية مع واجهة تسجيل دخول بسيطة - يعمل بدون خادم.">
+    <meta property="og:type" content="website">
+    <meta property="og:image" content="https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?auto=format&fit=crop&w=1200&q=80">
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#4f46e5">
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebSite",
+      "name": "مجموعة اغاني Mohamed Elbyaa",
+      "url": "https://example.com/",
+      "description": "موقع صغير يستضيف قائمة أغاني لتجربة تسجيل دخول محلية وتشغيل مباشر.",
+      "potentialAction": {
+        "@type": "SearchAction",
+        "target": "https://example.com/?q={search_term_string}",
+        "query-input": "required name=search_term_string"
+      }
+    }
+    </script>
+    <title>مجموعة اغاني Mohamed Elbyaa</title>
+    <link rel="stylesheet" href="index.css">
+</head>
+<body>
+    <div class="auth-container" dir="rtl">
+        <div class="top-bar">
+            <div class="site-brand">
+                <span class="brand-name">مجموعة اغاني</span>
+                <span class="brand-tag">(نسخة تجريبية)</span>
+            </div>
+            <button id="lang-toggle" type="button" class="lang-toggle" aria-label="تغيير اللغة" title="تغيير اللغة">EN</button>
+        </div>
+        <h1>مرحباً! سجل دخول الي موقع محمد حامد البياع أو أنشئ حساب</h1>
+
+        <div class="tabs">
+            <button id="tab-login" type="button" class="tab active">تسجيل دخول</button>
+            <button id="tab-signup" type="button" class="tab">إنشاء حساب</button>
+        </div>
+
+        <form id="login-form" class="auth-form">
+            <label for="login-email">البريد الالكتروني</label>
+            <input id="login-email" name="email" type="email" required placeholder="example@domain.com">
+
+            <label for="login-password">كلمة المرور</label>
+            <input id="login-password" name="password" type="password" required placeholder="********">
+
+            <button type="submit" class="primary">دخول</button>
+            <p class="auth-message" id="login-msg"></p>
+        </form>
+
+        <form id="signup-form" class="auth-form hidden">
+            <label for="signup-name">الاسم</label>
+            <input id="signup-name" name="name" type="text" required placeholder="اسمك">
+
+            <label for="signup-email">البريد الالكتروني</label>
+            <input id="signup-email" name="email" type="email" required placeholder="example@domain.com">
+
+            <label for="signup-password">كلمة المرور</label>
+            <input id="signup-password" name="password" type="password" required placeholder="********">
+
+            <button type="submit" class="primary">إنشاء حساب</button>
+            <p class="auth-message" id="signup-msg"></p>
+        </form>
+
+        <p class="note">سيتم حفظ بياناتك محلياً في المتصفح (LocalStorage) للتجربة فقط.</p>
+    </div>
+
+    <div id="main-content" class="hidden">
+        <div class="header-row">
+            <div>
+                <h1 align="center"><b>مجموعة اغاني في موقع محمد حامد البياع الالكتروني</b></h1>
+                <p class="site-tagline">منصة موسيقية سريعة ومحلية، تخدمك على أي جهاز.</p>
+            </div>
+            <button id="logout-btn" class="secondary" title="تسجيل خروج من الحساب">تسجيل خروج</button>
+        </div>
+
+        <div id="now-playing" class="now-playing hidden" aria-live="polite">
+            <strong id="now-playing-label">Now playing:</strong>
+            <span id="now-playing-text">-</span>
+        </div>
+
+        <div class="page-intro">
+            <p>ابحث عن الأغنية أو الفنان واضغط تشغيل للحصول على تجربة موسيقية سريعة وسهلة.</p>
+        </div>
+
+        <div class="search-row">
+            <input id="search-input" type="search" placeholder="ابحث عن الأغنية أو الفنان...">
+            <div class="button-wrapper">
+                <button id="upload-btn" type="button" class="secondary" title="فتح نموذج رفع أغنية جديدة">رفع أغنية</button>
+                <p id="upload-btn-note" class="button-note">يفتح نموذج رفع أغنية جديدة</p>
+            </div>
+            <div class="button-wrapper">
+                <button id="favorites-btn" type="button" class="secondary" title="عرض الأغاني المفضلة">المفضلات</button>
+                <p id="favorites-btn-note" class="button-note">يعرض الأغاني المفضلة المحفوظة</p>
+            </div>
+        </div>
+        <div class="button-help" id="action-help">
+            <strong>شرح الأزرار</strong>
+            <ul>
+                <li><strong>رفع أغنية:</strong> يفتح نموذجًا لتحميل ملف صوتي جديد.</li>
+                <li><strong>المفضلات:</strong> يعرض الأغاني التي حفظتها في المفضلة.</li>
+            </ul>
+        </div>
+
+        <div id="uploads-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="upload-title">
+            <div class="modal-content">
+                <h2 id="upload-title">رفع أغنية جديدة</h2>
+                <form id="upload-form" class="auth-form">
+                    <label for="upload-file">اختر ملف (mp3/m4a)</label>
+                    <input id="upload-file" type="file" accept="audio/*" required>
+
+                    <label for="upload-song-title">اسم الأغنية</label>
+                    <input id="upload-song-title" type="text" required placeholder="اسم الأغنية">
+
+                    <label for="upload-artist">الفنان</label>
+                    <input id="upload-artist" type="text" required placeholder="اسم الفنان">
+
+                    <button type="submit" class="primary">رفع</button>
+                    <button type="button" id="upload-close" class="secondary">إغلاق</button>
+                    <p class="auth-message" id="upload-msg"></p>
+                </form>
+            </div>
+        </div>
+
+        <div id="songs-list" class="songs-grid" aria-live="polite"></div>
+
+        <footer class="site-footer">
+            <p>Created by <strong>Mohamed Elbyaa</strong> — مصمم ومطور الموقع.</p>
+            <p>Designed for demo and local playback. Works offline thanks to PWA support.</p>
+        </footer>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
